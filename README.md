@@ -39,6 +39,7 @@ axes or physics**:
 | Stack plots | Offset / flat stack; false-color; ToF±σ if errors exist |
 | Forward k | Point/pair angular → k-cut; `convert_coordinate_forward` |
 | Dichroism | CP+CM; null-ROI scale; diff + asym; red+/blue− clim tweak |
+| PEEM / XMCD | Real-space domains; pair+register stacks; lasso/polygon ROI; T-strip figures (`peem.md`) |
 | De-grid | MCP/mesh via viewer `tools.degrid`; pixel-locked; **before** k |
 | Pub figure | Journal presets, multi-panel layout (`tools.output.figure`), editable `.afig`; vector PDF extend; gallery of published figure types |
 | Backend | `pyarpes` \| `arpes_viewer` \| confirmed **user-map**; missing fn → ask A/B/C/D |
