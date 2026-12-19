@@ -14,19 +14,21 @@ description: >
   of spectra, sklearn-style decomposition (PCA / NMF / ICA / factor analysis),
   specialized plots (stack / false-color / ToF±σ), forward k cuts through
   angular points/pairs, CP/CM dichroism (null-ROI scale then diff/asym), and
-  detector de-grid (MCP/mesh via ARPES-data-browser), and publication
-  multi-panel figure layout (journal presets via ARPES-data-browser) and a
-  gallery of published ARPES figure archetypes (notched cube, CEC series,
-  stacked slices, k_z evolution, data vs calculation, crystal + BZ, trends)
-  via PyARPES, ARPES-data-browser (arpes_viewer), or a confirmed user-project
-  capability map. Use when working
+  detector de-grid (MCP/mesh via ARPES-data-browser), PEEM / XMCD real-space
+  domain imaging (pair CP/CM stacks, shift-correct, lasso/polygon ROI,
+  T-strip figures), and publication multi-panel figure layout (journal presets
+  via ARPES-data-browser) and a gallery of published ARPES figure archetypes
+  (notched cube, CEC series, stacked slices, k_z evolution, data vs
+  calculation, crystal + BZ, trends) via PyARPES, ARPES-data-browser
+  (arpes_viewer), or a confirmed user-project capability map. Use when working
   with ARPES spectra, Fermi surfaces, EDC, MDC, spin-ARPES, trARPES,
   pump-probe, in-operando, dosing, gated devices, self-energy, curvature,
   minimum gradient, FS pocket, smooth, deconvolution, resolution, background,
   Shirley, Brillouin zone, BZ overlay, rebin, symmetrize, normalize_dim, mask,
   polygon mask, align, register, shift spectra, PCA, NMF, ICA, stack plot,
   false color, ToF, forward k, convert_through_angular, dichroism, CP, CM,
-  circular dichroism, degrid, MCP grid, figure layout, journal figure,
+  circular dichroism, degrid, MCP grid, PEEM, XMCD, magnetic domains,
+  photoemission electron microscopy, lasso ROI, figure layout, journal figure,
   paper figure, notched cube, stacked slices, DFT overlay, figure gallery,
   ANTARES, CASSIOPEE, MAESTRO or NeXus/HDF5 ARPES files,
   angle-to-momentum conversion, hv/kz scans, spatial maps, nanoARPES,
@@ -49,8 +51,8 @@ symmetrize / normalize), masks (boolean / polygon), spectrum alignment,
 PCA/NMF/ICA decomposition, temperature series (constrained multi-band
 tracking, weight transfer, linewidth → λ, Debye–Waller), stack / false-color /
 ToF±σ plots, forward-k
-point/pair cuts, CP/CM dichroism, detector de-grid (MCP/mesh), MAESTRO/ANTARES/NeXus/HDF5/Igor ARPES
-files, or PyARPES.
+point/pair cuts, CP/CM dichroism, detector de-grid (MCP/mesh), PEEM / XMCD
+domain imaging, MAESTRO/ANTARES/NeXus/HDF5/Igor ARPES files, or PyARPES.
 
 ## What reduction means
 
@@ -113,6 +115,7 @@ volumes, etc.
   `reference/spin-arpes.md` (package `sarpes` + spin plots; ask Sherman;
   Spin-EDC and spin cuts; reuse fits on channels / total I).
   Photon **CP/CM dichroism** (not spin) → `reference/dichroism.md`.
+  Real-space **PEEM / XMCD** domains → `reference/peem.md` (not spectral overview).
 - **In-operando / param scans:** external axis \(P\) (dose, gate V, sample I, B,
   T, …) → `reference/in-operando-param-scans.md` (confirm meaning/units; mid
   \(P^*\) or ask if stepped; reuse kind recipes; no invent coverage/transport math).
@@ -220,6 +223,11 @@ volumes, etc.
   `reference/forward-k.md` (complements full-volume convert).
 - **Dichroism (user-asked):** `reference/dichroism.md` (CP+CM; null-ROI scale
   then D and A; red+/blue− plots; clim tweak OK if echoed).
+- **PEEM / XMCD imaging (user-asked):** `reference/peem.md` (real-space
+  domains; pair+register CP/CM stacks; lasso/polygon ROI with mask stats;
+  separate T-domain figures from azimuth / k·m; chrome-stripped panels;
+  privacy-sterile skill text). Photon *spectral* dichroism stays
+  `dichroism.md`.
 - **De-grid (user-asked):** `reference/degrid.md` (`arpes_viewer` /
   `tools.degrid`; pixel-locked only — **before** k / FS / kz-align; map or
   cut±grid; notch warns PE loss).
@@ -229,7 +237,8 @@ volumes, etc.
   default overview).
   Which panels → `reference/figure-gallery.md` (offer 2–3 archetypes that the
   data supports; state windows, clim, Z / shift, V₀; guides labelled
-  fitted vs calculated; material-agnostic).
+  fitted vs calculated; material-agnostic). PEEM panel stories → also
+  `reference/peem.md`.
 - **Core-as-2D:** cut-shaped file with swept + deep/core clues (soft: span ≳10 eV
   or deepest ≳5 eV below EF) → suspect core level saved as 2D image; quick
   report = detector×energy **and** angle-integrated EDC; no default valence k
@@ -349,14 +358,16 @@ chat). Details: `reference/token-usage.md`.
     `reference/forward-k.md`.
 28. If user asks dichroism / CP−CM / CD —
     `reference/dichroism.md`.
-29. If user asks de-grid / MCP grid / detector mesh —
+29. If user asks PEEM / XMCD imaging / magnetic domains / PEEM T-strip / PEEM ROI —
+    `reference/peem.md`.
+30. If user asks de-grid / MCP grid / detector mesh —
     `reference/degrid.md`.
-30. If user asks publication / journal multi-panel figure layout —
+31. If user asks publication / journal multi-panel figure layout —
     `reference/figure-layout.md` (vector extend; not default overview); if they
     ask for a figure *type* or "how is this usually shown" —
-    `reference/figure-gallery.md`.
-31. Plot/report with labeled units; **list overview / conversion assumptions**.
-32. Before expensive batch work — token note (`reference/token-usage.md`).
+    `reference/figure-gallery.md` (PEEM stories also → `reference/peem.md`).
+32. Plot/report with labeled units; **list overview / conversion assumptions**.
+33. Before expensive batch work — token note (`reference/token-usage.md`).
 
 If unsure: read the matching `reference/` file; ask the user one sharp question.
 
@@ -384,6 +395,7 @@ If unsure: read the matching `reference/` file; ask the user one sharp question.
 - `reference/stack-plots.md` — stack / flat stack / false-color / ToF±σ
 - `reference/forward-k.md` — k-cut through angular point/pair; coord forward
 - `reference/dichroism.md` — CP/CM null-ROI scale; diff + asym; red/blue plot
+- `reference/peem.md` — PEEM / XMCD real-space domains; ROI; T-strip figures
 - `reference/degrid.md` — MCP/mesh de-grid (`tools.degrid`; pixel-locked; before k)
 - `reference/figure-layout.md` — publication multi-panel layout
   (`tools.output.figure`; vector extend; preset fallback)
@@ -427,6 +439,7 @@ If unsure: read the matching `reference/` file; ask the user one sharp question.
 - `examples/stack_plots.md`
 - `examples/forward_k.md`
 - `examples/dichroism.md`
+- `examples/peem.md`
 - `examples/degrid.md`
 - `examples/figure_layout.md`
 - `examples/figure_gallery.md`
@@ -458,9 +471,11 @@ See `reference/` for recipes. Common entry points:
 - Band enhance: curvature + minimum gradient (`band-enhance.md`)
 - FS pocket: `pocket_parameters` / curves (`fs-pocket.md`)
 - Dichroism: null-ROI scale → D and A (`dichroism.md`)
+- PEEM / XMCD: pair+register stacks; lasso/polygon ROI stats (`peem.md`)
 - De-grid: `not_pixel_locked` → `degrid_map` / `degrid_cut_*` (`degrid.md`)
 - Pub figure: `tools.output.figure` + `JOURNAL_PRESETS` / fallback; vector
-  extend (`figure-layout.md`); panel archetypes (`figure-gallery.md`)
+  extend (`figure-layout.md`); panel archetypes (`figure-gallery.md`);
+  PEEM stories (`peem.md`)
 - Decomposition: PyARPES `*_along` (viewer = N/A → offer **D**)
 - Smooth / deconvolve: mapped smooth / RL+PSF if asked (`smooth-deconvolve.md`)
 - Resolution / backgrounds / BZ / axis prep / masks / align / stack / forward-k:

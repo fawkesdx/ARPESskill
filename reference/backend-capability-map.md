@@ -162,6 +162,12 @@ before claiming exact names. Blank Browser cell = N/A on `arpes_viewer`.
 | `dichro_diff` | Scaled difference | `CP′ − CM′` (xarray) | `cutops` LD / custom A−B |  | `dichroism.md` |
 | `dichro_asym` | Asymmetry | `(CP′−CM′)/(CP′+CM′)` with denom floor | `cutops` CD / asymmetry preset |  | `dichroism.md` |
 | `dichro_plot` | Diverging red+/blue− maps | matplotlib/`RdBu_r`; echo clim/offset | figure / matplotlib diverging |  | `dichroism.md` |
+| `peem_pair_cp_cm` | Pair CP/CM PEEM frames; drop unpaired | user-map stack index / time | N/A (imaging) |  | `peem.md` |
+| `peem_shift_correct` | Register drifted PEEM frames | user-map NCC / edge; ask before apply | N/A |  | `peem.md` |
+| `peem_xmcd_ratio` | XMCD / asymmetry image from paired stacks | user-map ratio or `(I⁺−I⁻)/(I⁺+I⁻)` | N/A |  | `peem.md` |
+| `peem_roi_shape` | Lasso / polygon ROI mask (not bbox-only) | user-map PIP / boolean mask | N/A |  | `peem.md` |
+| `peem_tdep_stats` | Mean / σ / p90−p10 / hist inside ROI across T | user-map | N/A |  | `peem.md` |
+| `peem_figure_assemble` | Chrome-strip + prepare/assemble PEEM panels | matplotlib / project scripts | optional `figure_*` |  | `peem.md` / `figure-layout.md` |
 | `degrid_pixel_lock` | Refuse de-grid if not on detector pixels | | `tools.degrid.not_pixel_locked` |  | `degrid.md` |
 | `degrid_map` | Remove MCP/mesh grid from map / kz_map | | `tools.degrid.degrid_map` |  | `degrid.md` |
 | `degrid_cut` | Cut de-grid with map grid or notch | | `degrid_cut_with_grid` / `degrid_cut_notch` |  | `degrid.md` |
