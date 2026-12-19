@@ -57,6 +57,7 @@ Capabilities: `figure_gallery`, `plot_notched_cube`, `plot_stacked_slices`,
 | J | Crystal structure + BZ schematic | geometry: termination, path, k_z planes | structure (CIF / cell) |
 | K | Dichroism / spin maps | orbital / spin texture | CP/CM or spin channels (`dichroism.md`, `spin-arpes.md`) |
 | L | Parameter series (T, dose, gate, delay) | changes with an external knob | series (`temperature-series.md`, `in-operando-param-scans.md`, `tr-arpes.md`) |
+| M | PEEM / XMCD domain FOV | real-space magnetic domains vs T (or FOV) | image stacks (`peem.md`); not spectral overview |
 
 Common combinations in the literature:
 
@@ -175,6 +176,15 @@ never the enhanced map alone for quantitative claims (`band-enhance.md`).
   the data come from.
 - matplotlib / ASE fallback: `ase.visualize.plot.plot_atoms` for the cell; BZ via
   `arpes.plotting.bz` (no data-on-plane) → say so.
+
+## M — PEEM / XMCD domain FOV
+
+- Real-space imaging, not k-space: optical / low-mag context + stable XMCD FOV
+  + optional short T (or param) strip. Follow `peem.md` for CP/CM pairing,
+  registration, chrome-strip, and lasso/polygon ROI.
+- Keep azimuth / multipole-angle / k·m panels in a **different** figure unless
+  the user merges stories.
+- Layout / house style still → `figure-layout.md`.
 
 ---
 
