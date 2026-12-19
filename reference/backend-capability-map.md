@@ -128,6 +128,25 @@ before claiming exact names. Blank Browser cell = N/A on `arpes_viewer`.
 | `deconvolve_rl` | Richardson–Lucy / ICE | `deconvolve_rl` default; `deconvolve_ice` if asked — **never auto** |  |  | `smooth-deconvolve.md` |
 | `resolution_total` | Quadrature total ΔE | `total_resolution_estimate` (thermal optional) |  |  | `resolution.md` |
 | `resolution_parts` | Thermal / analyzer / beamline parts | `thermal_` / `analyzer_` / `beamline_resolution_estimate` — ask if tables missing |  |  | `resolution.md` |
+| `resolution_in_fits` | Total ΔE from edge fit; per-band k Gaussian sqrt(Δk_ang² + (ΔE/v)²); same ΔE in FD; caps on Voigt FWHM | lmfit `VoigtModel` with fixed `sigma`; FD helper | `tools.peaks` (Voigt if the installed version has it — check); `tools.fermi.fermi_function` |  | `resolution.md` |
+| `refit_audit` | Reproduction run at old settings; old-vs-new table of quoted numbers; moved = > error | numpy / json on fit products | same |  | `resolution.md` |
+| `weight_sum_rule` | k-integrated weight per E / k sub-window + total vs parameter | xarray `.sel` / `.sum` | numpy on arrays |  | `spectral-weight-redistribution.md` |
+| `weight_diff_maps` | Reference and successive difference maps (dipole = motion) | xarray arithmetic | numpy |  | `spectral-weight-redistribution.md` |
+| `fixedk_apex_track` | Fixed-k EDC Voigt + FD: energy / height / width / area vs parameter | lmfit `VoigtModel` | `tools.peaks.fit_line` |  | `spectral-weight-redistribution.md` |
+| `pinned_vs_free_component` | Feature centres pinned to low-P lines vs free toward the neighbour | `broadcast_model` `params=` min/max; per-centre windows = **user-map** | `tools.peaks.fit_series` |  | `spectral-weight-redistribution.md` |
+| `weight_moments` | Per-side lobe area / centroid / rms vs parameter, incl. control energy | numpy | same |  | `spectral-weight-redistribution.md` |
+| `hypothesis_note` | Note template: one-line answer, signature table with files, residuals, wording | — (Markdown) | — |  | `hypothesis-tests.md` |
+| `periodicity_test` | Replicas, shifted-copy correlation, gap at own k_F, energy vs order, BCS vs e-ph T law | numpy / scipy on maps and fit products | same |  | `hypothesis-tests.md` |
+| `domain_test` | Symmetry-equivalent points, rotational correlation (caveat), mixture models, beam-vs-domain probability | numpy / scipy | same |  | `hypothesis-tests.md` |
+| `coupling_regime_tests` | Gap ratio bounds, bond change, gap fills vs closes, Lindemann-like ratio | numpy on fit products + user structure data | same |  | `hypothesis-tests.md` |
+| `surface_vs_bulk_test` | k_z independence, slab layer weight, cleave reproducibility | k/kz recipes + user calc | same |  | `hypothesis-tests.md` |
+| `model_robustness` | Added competing component, sensitivity ranges, published vs refit | lmfit / numpy | same |  | `hypothesis-tests.md` |
+| `calc_same_cut` | Locate measured cut in a map (correlation); positions vs symmetry line; same k / k_z in calc | xarray correlation; `convert_to_kspace` conventions | `tools.kspace` |  | `data-vs-calculation.md` |
+| `calc_broadening` | Width model from data (Γ₀ + α\|ω\|) + resolution; FWHM vs Im Σ; sharp vs broadened | numpy | same |  | `data-vs-calculation.md` |
+| `calc_mismatch_triage` | k_z → Re Σ (one Z for all bands?) → functional; no unphysical rescaling | numpy + user calc | same |  | `data-vs-calculation.md` |
+| `calc_physical_fit` | Bulk knobs on independent features, then surface knobs; r before/after; validate by prediction | scipy optimise on **user-map** simulator output | same |  | `data-vs-calculation.md` |
+| `calc_geometry_ratios` | L/R and double ratios between geometries in band-tracking windows | numpy | same |  | `data-vs-calculation.md` |
+| `frozen_phonon_ensemble` | U_eq displacements, t·exp(−qΔd/d), supercell + unfold, control band | **user-map** (external TB model) | same |  | `data-vs-calculation.md` |
 | `bg_shirley` | Shirley bg (core) | `remove_shirley_background` | `tools.curves.subtract_background` Shirley |  | `backgrounds.md`, `edc-mdc-fitting.md` |
 | `bg_hull` | Convex-hull bg (valence default) | `remove_background_hull` / `calculate_background_hull` |  |  | `backgrounds.md` |
 | `bg_incoherent` | Above-EF incoherent bg | `remove_incoherent_background` — **ask** |  |  | `backgrounds.md` |

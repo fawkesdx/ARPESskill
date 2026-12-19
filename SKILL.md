@@ -32,7 +32,10 @@ description: >
   angle-to-momentum conversion, hv/kz scans, spatial maps, nanoARPES,
   pseudogap, temperature series, temperature dependence, linewidth vs T,
   electron-phonon lambda, Eliashberg, marginal Fermi liquid, Debye-Waller,
-  spectral-weight transfer, PyARPES, or ARPES-data-browser.
+  spectral-weight transfer, sum rule, weight redistribution, resolution in
+  fits, Voigt Gaussian, refit audit, hypothesis test, domain mixture, surface
+  state, coupling regime, data vs calculation, slab, tight-binding, one-step,
+  frozen phonon, PyARPES, or ARPES-data-browser.
 ---
 
 # ARPES
@@ -139,6 +142,21 @@ volumes, etc.
   (gaussian smooth = noise default; RL/ICE only on explicit ask + stated PSF).
 - **Resolution (user-asked / FD needs width):** `reference/resolution.md`
   (package estimates; ask if endstation tables missing — no invent).
+- **Resolution inside fits:** total ΔE from a Fermi-edge fit (a header field may
+  be one part); per-band momentum Gaussian `sqrt(Δk_ang² + (ΔE/v)²)`; same ΔE in
+  every FD step; caps on apparent FWHM; after a change, reproduction run +
+  old-vs-new table of every quoted number (`reference/resolution.md`).
+- **Weight redistribution (user-asked):** a fading feature merges / smears /
+  leaves → `reference/spectral-weight-redistribution.md` (hypothesis table
+  first; sum rule per sub-window; diff maps; fixed-k apex; pinned vs free;
+  model-free check before calling it transfer).
+- **Hypothesis checks (user-asked):** `reference/hypothesis-tests.md` — one note
+  per question (one-line answer, signature table with files, residuals,
+  defensible wording); ≥ 2 independent tests; catalogue: new periodicity,
+  domain mixture, coupling regime, surface vs bulk, model robustness.
+- **Data vs calculation (user-asked):** `reference/data-vs-calculation.md` —
+  locate the measured cut first; same k / k_z / E_F; width model from data,
+  FWHM stated; slab artefacts; mismatch triage; no unphysical rescaling.
 - **Backgrounds (user-asked):** `reference/backgrounds.md` (core→Shirley;
   valence→hull; above-EF incoherent only if asked).
 - **BZ overlay (user-asked):** `reference/bz-overlay.md` (prefer k-space; user
@@ -355,8 +373,15 @@ chat). Details: `reference/token-usage.md`.
     `reference/figure-layout.md` (vector extend; not default overview); if they
     ask for a figure *type* or "how is this usually shown" —
     `reference/figure-gallery.md`.
-31. Plot/report with labeled units; **list overview / conversion assumptions**.
-32. Before expensive batch work — token note (`reference/token-usage.md`).
+31. If a feature fades across a series and the user asks where its weight goes —
+    `reference/spectral-weight-redistribution.md`.
+32. If the user proposes an interpretation to check (new order, domains,
+    coupling regime, surface state, referee robustness) —
+    `reference/hypothesis-tests.md`.
+33. If the user compares data with a calculation —
+    `reference/data-vs-calculation.md`.
+34. Plot/report with labeled units; **list overview / conversion assumptions**.
+35. Before expensive batch work — token note (`reference/token-usage.md`).
 
 If unsure: read the matching `reference/` file; ask the user one sharp question.
 
@@ -374,7 +399,10 @@ If unsure: read the matching `reference/` file; ask the user one sharp question.
 - `reference/band-enhance.md` — curvature + minimum gradient (both; not intensity)
 - `reference/fs-pocket.md` — FS pocket center / curves / EDCs (path B center)
 - `reference/smooth-deconvolve.md` — gaussian smooth; RL/ICE deconvolve (ask + PSF)
-- `reference/resolution.md` — total / thermal / analyzer / beamline ΔE estimates
+- `reference/resolution.md` — total / thermal / analyzer / beamline ΔE estimates; resolution inside fits; refit audit
+- `reference/spectral-weight-redistribution.md` — merge vs smear vs leave (sum rule, diff maps, pinned vs free)
+- `reference/hypothesis-tests.md` — test notes + catalogue (periodicity, domains, coupling, surface, robustness)
+- `reference/data-vs-calculation.md` — same cut, broadening, slab artefacts, mismatch triage, frozen phonon
 - `reference/backgrounds.md` — Shirley (core) / hull (valence) / incoherent (ask)
 - `reference/bz-overlay.md` — BZ / high-sym path / moiré mini-BZ (path C cell; ase optional)
 - `reference/axis-prep.md` — rebin / symmetrize / normalize_dim / sort / condense
