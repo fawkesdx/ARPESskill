@@ -29,7 +29,10 @@ axes or physics**:
 | Band enhance | Curvature + min-gradient side by side (not intensity) |
 | FS pocket | One closed sheet; center = user or `pocket_parameters`; curves; EDCs ask |
 | Smooth / deconvolve | Gaussian smooth for noise; RL/ICE only if asked + PSF |
-| Resolution | Package ΔE estimates; ask if endstation tables missing |
+| Resolution | Package ΔE estimates; ask if endstation tables missing; in fits: total ΔE from an edge fit, per-band k Gaussian, refit audit |
+| Weight redistribution | Fading feature: merge vs smear vs leave (sum rule per window, diff maps, fixed-k apex, pinned vs free fits) |
+| Hypothesis tests | One note per question: one-line answer, signature table, residuals, defensible wording; catalogue of discriminating tests |
+| Data vs calculation | Locate the cut; same k / k_z / E_F; width model from data (FWHM); slab artefacts; mismatch triage; frozen-phonon ensemble |
 | Backgrounds | Core→Shirley; valence→hull; above-EF incoherent ask |
 | BZ overlay | Prefer k-space; user cell wins; graphene/ws2/wse2; optional moiré (viewer); ase optional |
 | Axis prep | Rebin / symmetrize / normalize_dim / sort / condense (user-asked) |

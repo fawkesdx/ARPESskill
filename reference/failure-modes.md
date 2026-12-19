@@ -26,6 +26,12 @@ Common agent mistakes in ARPES analysis and the correct behavior. Cross-check ag
 | Compare six-band low-T areas with two-band high-T areas silently | Fit the high-T sub-model at every T on one crop; say when models differ (`temperature-series.md`) |
 | Widths at the cap quoted as physical; λ or MFL from one energy | Flag cap-limited pairs; λ(E) over a grid with one v and two T ranges (`temperature-series.md`) |
 | DW with in-plane k as \|G\|; DW claimed from peak heights; one Θ_D for a compound | \|G\| = photoelectron momentum with V₀ stated; fit areas and heights separately; controls, excluded T, Θ_D per sublattice mass or 2σ bound (`debye-waller.md`) |
+| Header "energy resolution" used as the total; one momentum Gaussian for all bands; near-E_F EDC fit with no resolution | Total ΔE from a Fermi-edge fit; Gaussian per band from its v; Voigt + FD ⊗ same ΔE (`resolution.md`) |
+| Refit overwrites published outputs; no reproduction run | Suffixed copies; old-settings run reproduces the archive; old-vs-new table of quoted numbers (`resolution.md`) |
+| "Weight transferred to band B" from fitted areas alone | Sum rule per window, diff maps, fixed-k apex, pinned vs free, model-free lobe check (`spectral-weight-redistribution.md`) |
+| Interpretation reported from one test, or from no contradiction | Signature table with ≥ 2 discriminating tests, residuals, defensible wording (`hypothesis-tests.md`) |
+| Rotational symmetry of a warm Fermi map read as a domain mixture | Compare symmetry-equivalent points; mixture models; beam vs domain size (`hypothesis-tests.md` B) |
+| Calculation compared at a drawn / nominal k; Im Σ quoted as FWHM; bands rescaled to match | Locate the cut in a map; quote FWHM = 2\|Im Σ\|; triage before any physical, approved correction (`data-vs-calculation.md`) |
 | DIY nearest-center unswap | Package only; else “may swap” + A/B/C/D |
 | User stuck on multi-band → invent | Spell multi-band handoff (`edc-mdc-fitting.md`) |
 | Multi-band Σ without ask | Single-band ROI only (`self-energy.md`) |
