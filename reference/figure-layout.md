@@ -159,6 +159,23 @@ text falls outside the size range — check the smallest annotation, not only th
 axis labels. Save the answers in the set's `style_dict` so the next figure does
 not ask again.
 
+**Defaults to offer first** (the skill owner's house style; still confirm per
+paper set):
+
+- Panel letters `a.` — lowercase, period, no brackets, never bold, outside the
+  top-left corner, 10–12 pt (one size across a figure).
+- One sans-serif face (Arial; if it is not installed, say which metric-compatible
+  substitute was used and re-render where Arial exists), all text 8–12 pt.
+- Intensity maps: sequential colormap that is **white at zero intensity** and
+  gains colour with intensity (e.g. inverted terrain), **linear** scale.
+- Experiment and its calculation panel use the **same** linear scale type; if
+  panels are scaled separately, the caption says so.
+- k_z / photon-energy figures: shared scale between experiment and theory
+  columns.
+- Plane / zone guides drawn thin and restrained; labels (Γ̄, M̄, K̄, A) in the
+  guide colour.
+- Working figure file unversioned, checkpoints `_vN` (see `paper-campaign.md`).
+
 For matplotlib-authored layers: `pdf.fonttype = 42` (and `ps.fonttype = 42`);
 prefer plain Unicode / explicit face over mathtext defaults that embed DejaVu
 when the house face is Arial/Helvetica.

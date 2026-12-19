@@ -248,6 +248,12 @@ volumes, etc.
   Which panels → `reference/figure-gallery.md` (offer 2–3 archetypes that the
   data supports; state windows, clim, Z / shift, V₀; guides labelled
   fitted vs calculated; material-agnostic).
+- **Paper campaign (figures / captions / text for a paper):**
+  `reference/paper-campaign.md` — confirm a signal numerically before a panel;
+  check a derived claim with a second estimator; "not resolved" ≠ "absent";
+  sensitivity range ≠ confidence interval; record calibration per panel; never
+  stack legacy energy shifts; checkpoint before changing a figure; no
+  manuscript prose or emails without the user's go-ahead.
 - **Core-as-2D:** cut-shaped file with swept + deep/core clues (soft: span ≳10 eV
   or deepest ≳5 eV below EF) → suspect core level saved as 2D image; quick
   report = detector×energy **and** angle-integrated EDC; no default valence k
@@ -382,6 +388,10 @@ chat). Details: `reference/token-usage.md`.
     `reference/data-vs-calculation.md`.
 34. Plot/report with labeled units; **list overview / conversion assumptions**.
 35. Before expensive batch work — token note (`reference/token-usage.md`).
+36. If the user is building paper figures, captions or manuscript text with
+    collaborators or other agents — `reference/paper-campaign.md` (signal check
+    before a panel, second estimator before a claim, wording table, per-panel
+    calibration provenance, checkpoints, no unasked prose, handoff files).
 
 If unsure: read the matching `reference/` file; ask the user one sharp question.
 
@@ -403,6 +413,7 @@ If unsure: read the matching `reference/` file; ask the user one sharp question.
 - `reference/spectral-weight-redistribution.md` — merge vs smear vs leave (sum rule, diff maps, pinned vs free)
 - `reference/hypothesis-tests.md` — test notes + catalogue (periodicity, domains, coupling, surface, robustness)
 - `reference/data-vs-calculation.md` — same cut, broadening, slab artefacts, mismatch triage, frozen phonon
+- `reference/paper-campaign.md` — paper figures with people and agents: claims wording, provenance, checkpoints, handoffs
 - `reference/backgrounds.md` — Shirley (core) / hull (valence) / incoherent (ask)
 - `reference/bz-overlay.md` — BZ / high-sym path / moiré mini-BZ (path C cell; ase optional)
 - `reference/axis-prep.md` — rebin / symmetrize / normalize_dim / sort / condense

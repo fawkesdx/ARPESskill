@@ -88,3 +88,16 @@ null ROI def + scale.
 2. Null ROI user-stated; scale factor reported.  
 3. D and A computed; tiny-denom handled.  
 4. Plots: red+/blue−; clim/offset echoed if tweaked.
+
+## Is there dichroism at all? (check before any figure)
+
+- Normalise each helicity separately (same null ROI) and look at D = C⁺ − C⁻
+  **and** A = D/(C⁺ + C⁻). An asymmetry that follows total intensity
+  (bright regions light up with one sign) is usually a normalisation /
+  intensity artefact.
+- A sign pattern that is antisymmetric about the **mirror plane of the
+  experiment** (beam + analyser) rather than about the crystal's mirror
+  planes is geometric dichroism, not an intrinsic chirality or orbital texture.
+- Report the residual asymmetry level after these two effects. If the user does
+  not see it and the numbers agree, say so and drop the figure rather than
+  stretch the colour scale.

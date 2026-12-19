@@ -136,6 +136,37 @@ broadening alone does not explain the data (area loss vs width).
 
 ---
 
+## 8. Sanity checks on the calculation itself
+
+- **Identify the calculation** before use: code, functional, U, SOC, magnetic
+  configuration (starting and converged), cell, lattice constants. Never mix two
+  calculations in one comparison panel; never relabel a calculation's magnetic
+  state as the measured ground state.
+- **Magnetic moment check:** compare the converged moment per magnetic ion with
+  neutron / magnetometry. A clearly larger moment (typical of a large U) means
+  the exchange splitting and d-band positions are suspect; say so next to the
+  band comparison and prefer a rerun with smaller U.
+- **Lattice check:** a calculated cell a few % off the measured one shifts
+  bandwidths; prefer the measured lattice for band comparison.
+- **Minimal rerun request:** change one thing (e.g. U) and keep cell, Wannier
+  projections and windows identical so the unfolding and plotting scripts are
+  reused unchanged; extras (SOC, parameter scans) only if the comparison needs
+  them.
+- **Parent-cell calculations** of a self-intercalated or doped compound often
+  need a large rigid shift to match; an intercalant-inclusive, unfolded
+  calculation may not. A "no shift needed" statement is conditional on the
+  calculation passing the checks above.
+
+## 9. Derived quantities that are easy to over-read
+
+| Quantity | Report as | Assumptions to print |
+|----------|-----------|----------------------|
+| Pocket size from one cut | half-separation (k_R − k_L)/2 at a stated energy, or extrapolated k_F with its window | which one; not interchangeable |
+| Carrier change from pocket area | g·π(k_F0² − k_F²)/A_BZ per surface cell, **conditional** | circular contour, sheet degeneracy g, 2D (no k_z volume), other sheets not counted; not donated charge |
+| Band shift under dosing / gating | shift of the identified band from a shared fit of both branches | one band only; not all bands rigid; k-origin is a nuisance parameter |
+| Width minimum of a broad component | "fitted width minimum E_D" | not a band or crossing energy; pipeline-dependent |
+| Sensitivity over windows / backgrounds | range | not a confidence interval |
+
 ## Report
 
 Cut-position check (§ 0), energy reference, width model and FWHM, slab

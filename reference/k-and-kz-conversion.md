@@ -675,6 +675,29 @@ load kz_map → state energy axis
   → save products + ef_fit_per_hv under analysis/
 ```
 
+## Supercell vs observed periodicity (Γ/A labels)
+
+A plane assignment depends on **which c the labels use**, not only on V₀.
+
+- An ordered-supercell calculation (e.g. intercalant order doubling c) has a
+  Brillouin zone half as tall. Its Z̄ points sit at **quarter points** of the
+  parent zone. A V₀ that puts features on those quarter points looks
+  "consistent" with the supercell but not with the parent cell.
+- **Label with the period the data show.** Measure the k_z period first (hv
+  scan, and soft X-ray if available). If only the parent period is seen (no
+  component at the doubled-cell period), use parent-cell Γ/A and compare with a
+  calculation **unfolded** onto the parent cell.
+- Repeats of a feature one period apart land at almost the same hν for any V₀;
+  V₀ only changes which plane they are called. So a V₀ choice from the
+  "features sit on high-symmetry planes" argument is a **model choice**, not a
+  measurement. State it as "within the V₀ = … model" and give the alternatives.
+- **Show the alternatives** (e.g. two V₀ values) as side-by-side maps with the
+  plane lines drawn before the user decides; record the decision and the
+  rejected value in the npz `assumptions`.
+- Independent checks that help: left–right symmetry of high-symmetry cuts vs
+  hν (symmetric planes), a band that disperses over ≥ 2 periods, the unfolded
+  calculation placing a feature on Γ or A.
+
 ## Output grid / resolution
 
 - **Default:** PyARPES `resolution=` / auto bounds from angle range — reasonable sampling.

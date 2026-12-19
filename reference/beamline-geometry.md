@@ -16,6 +16,13 @@ See `reference/k-and-kz-conversion.md` § Photon momentum.
 5. Do **not** write a custom photon-momentum corrector unless the user chooses
    package-first option (C) after A/B fail.
 
+**Angle reference (hard):** always ask whether a quoted incidence angle is
+measured from the **surface normal** or from the **sample surface** — beamline
+pages often quote one without saying. Prefer a geometry sketch or beamline
+staff. Then check the sign of the photon-momentum term with the data: the
+analyser angle of Γ (k∥ = 0) drifts with hν by about k_ph·sin(θ_normal)/K
+(K = 0.5123·√E_kin); the observed drift direction fixes the sign.
+
 ## Active curated entries
 
 ### ALS MAESTRO (BL 7.0.2)
@@ -42,10 +49,10 @@ Record the chosen value in the project manifest / npz `assumptions`.
 | Endstation | BL20 LOREA |
 | Photon energy range | ~10–1000 eV (VUV + soft X-ray ARPES feasible ~200–600 eV per beamline notes) |
 | Analyzer (typical) | Hemispherical (MBS A-1 / LOREA endstation docs) |
-| Photon incidence (normal emission) | **55°** (beamline sample-environment table: “Incidence angle for normal emission = 55 deg”) |
+| Photon incidence (normal emission) | **35° from the surface normal = 55° from the sample surface.** The beamline table's “Incidence angle for normal emission = 55 deg” is measured **from the surface** (confirmed with a beamline geometry sketch). Using 55° from the normal swaps the in-plane and out-of-plane photon-momentum components (k_z error of a few 0.01 Å⁻¹ at 140–500 eV). |
 | Source | [ALBA LOREA sample environments](https://www.cells.es/en/instruments/beamlines/bl20-lorea/sample-environments-preparation); overview [BL20 LOREA](https://www.cells.es/en/instruments/beamlines/bl20-lorea) |
 | Photon-momentum in stock PyARPES | Not a documented one-click switch — still **ask** before any custom correction |
-| Skill default action | At soft X-ray hv: propose **55°** incidence default; **ask** accept / edit / ignore |
+| Skill default action | At soft X-ray hv: propose **35° from the normal** (55° from the surface); **ask** accept / edit / ignore |
 
 ### SOLEIL ANTARES — nanoARPES
 

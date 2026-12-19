@@ -162,6 +162,20 @@ Common agent mistakes in ARPES analysis and the correct behavior. Cross-check ag
 | Symmetrize every EDC by default | Only for gap/pseudogap (or explicit ask); state p–h symmetry |
 | DIY symmetrize / invent gap Δ fitter | `arpes.analysis.gap.symmetrize`; ask before custom Δ |
 | Metal EF / gap workflow in quick report | User-asked cut analysis only (`near-ef-gap.md`) |
+| Quote a beamline "incidence angle" without asking if it is from the surface or the normal | Ask; check the sign with the Γ drift vs hν (`beamline-geometry.md`) |
+| Pick V₀ that lands features on supercell quarter points and call them Z̄/Γ | Label with the period the data show; unfolded calc; show V₀ alternatives (`k-and-kz-conversion.md`) |
+| Stack an old fixed energy shift on data already referenced to its own E_F | One reference per panel, recorded; no legacy shifts (`paper-campaign.md` § 3) |
+| State a physical conclusion from one fitting pipeline (e.g. "not a Dirac point") | Second estimator first; if it changes, "not resolved / not established" (`paper-campaign.md` § 1–2) |
+| Call a finite-energy half-separation k_F | Label the energy; extrapolated k_F only with its window (`data-vs-calculation.md` § 9) |
+| Convert one pocket cross-section into "electrons donated" | Conditional estimate with g, circular, 2D stated; supplement only |
+| Call fit-window / background ranges error bars or confidence intervals | "Fit-sensitivity range" |
+| Label dose steps by nominal time as if calibrated | Nominal time + measured proxy (core-level ratio); note intervening tests |
+| Build a dichroism figure from a stretched colour scale | Check intensity artefact and geometric antisymmetry first (`dichroism.md`) |
+| Compare folded supercell bands or a U-inflated calculation without comment | Unfold; check moment and lattice vs measurement (`data-vs-calculation.md` § 8) |
+| Redesign a whole figure when one panel was asked to change | Swap that panel in the existing assembly; checkpoint first (`paper-campaign.md` § 4) |
+| Digitise a collaborator's slide into a data panel | Labelled placeholder until original data arrive |
+| Add manuscript prose or claims unasked | List stale text; write only on request (`paper-campaign.md` § 5) |
+| Send an email or overwrite submission files from an agent handoff without approval | Draft only; submission files change only after the user approves |
 
 ## Additional guidance
 
